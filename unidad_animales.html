@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendiendo...</title>
+<link rel="stylesheet" href="unidad.css">
+</head>
+
+<body>
+
+<h2>Puntaje: <span id="puntaje">0</span></h2>
+<h2>Vidas: <span id="vidas">❤️❤️❤️</span></h2>
+
+<!-- LECCIÓN 1 -->
+<section id="leccion1" style="background-color:#502258;color:white;">
+
+<h3>Nueva palabra</h3>
+<h1>¿Cuál de estos es el Mixtu?</h1>
+
+<div class="container">
+
+    <div class="card" onclick="seleccionarRespuesta(this, true, 'gato')">
+        <img src="img/gato.jpg" alt="gato">
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'burro')">
+        <img src="img/images.jpg" alt="burro">
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'pato')">
+        <img src="img/img2.avif" alt="pato">
+    </div>
+
+</div>
+
+<p id="mensaje1"></p>
+
+<div class="botones">
+    <button class="comprobar" onclick="comprobar(1,2)">
+        COMPROBAR
+    </button>
+    <button class="saltar" onclick="saltar(1,2)">
+        SALTAR
+    </button>
+</div>
+</section>
+
+
+<!-- LECCIÓN 2 -->
+<section id="leccion2" style="background-color:#e1a3ec;display:none;">
+
+<h3>Nueva palabra</h3>
+<h1>¿Cuál de estos es el Badu?</h1>
+
+<div class="container">
+
+    <div class="card" onclick="seleccionarRespuesta(this, true, 'pato')">
+        <img src="img/img2.avif" alt="pato">
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'gato')">
+        <img src="img/gato.jpg" alt="gato">
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'burro')">
+        <img src="img/images.jpg" alt="burro">
+    </div>
+
+</div>
+
+<p id="mensaje2"></p>
+
+<div class="botones">
+    <button class="comprobar" onclick="comprobar(2,3)">
+        COMPROBAR
+    </button>
+    <button class="saltar" onclick="saltar(2,3)">
+        SALTAR
+    </button>
+</div>
+</section>
+
+
+<!-- LECCIÓN 3 -->
+<section id="leccion3" style="background-color:#edbff5;display:none;">
+
+<h3>Nueva palabra</h3>
+<h1>¿Cuál de estos es un Juiji?</h1>
+
+<div class="container">
+
+    <div class="card" onclick="seleccionarRespuesta(this, true, 'burro')">
+        <img src="img/images.jpg" alt="burro">
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'pato')">
+        <img src="img/img2.avif" alt="pato">
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'gato')">
+        <img src="img/gato.jpg" alt="gato">
+    </div>
+
+</div>
+
+<p id="mensaje3"></p>
+
+<div class="botones">
+    <button class="comprobar" onclick="comprobar(3,4)">
+        COMPROBAR
+    </button>
+    <button class="saltar" onclick="saltar(3,4)">
+        SALTAR
+    </button>
+</div>
+</section>
+
+
+<!-- LECCIÓN 4 -->
+<section id="leccion4" style="background-color:#502258;color:white;display:none;">
+
+<h3>Completa la frase</h3>
+<h1>¿El ___ toma leche?</h1>
+
+<div class="container">
+
+    <div class="card" onclick="seleccionarRespuesta(this, true, 'gato')">
+        <img src="img/images.jpg" alt="gato">
+        <div class="contenido"><h3>Mixtu</h3></div>
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'burro')">
+        <img src="img/img2.avif" alt="burro">
+        <div class="contenido"><h3>Juiji</h3></div>
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'pato')">
+        <img src="img/gato.jpg" alt="pato">
+        <div class="contenido"><h3>Badu</h3></div>
+    </div>
+
+</div>
+
+<p id="mensaje4"></p>
+
+<div class="botones">
+    <button class="comprobar" onclick="comprobar(4,5)">
+        COMPROBAR
+    </button>
+    <button class="saltar" onclick="saltar(4,5)">
+        SALTAR
+    </button>
+</div>
+</section>
+
+
+<!-- LECCIÓN 5 -->
+<section id="leccion5" style="background-color:#e1a3ec;display:none;">
+
+<h3>Completa la frase</h3>
+<h1>¿El __ pone huevos?</h1>
+
+<div class="container">
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'gato')">
+        <img src="img/gato.jpg" alt="gato">
+        <div class="contenido"><h3>Mixtu</h3></div>
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, false, 'burro')">
+        <img src="img/images.jpg" alt="burro">
+        <div class="contenido"><h3>Juiji</h3></div>
+    </div>
+
+    <div class="card" onclick="seleccionarRespuesta(this, true, 'pato')">
+        <img src="img/img2.avif" alt="pato">
+        <div class="contenido"><h3>Badu</h3></div>
+    </div>
+
+</div>
+
+<p id="mensaje5"></p>
+
+<div class="botones">
+    <button class="comprobar" onclick="comprobar(5,0)">
+        FINALIZAR
+    </button>
+    <button class="saltar" onclick="mostrarFinal()">
+        SALTAR
+    </button>
+</div>
+</section>
+
+
+<!-- AUDIOS -->
+<audio id="audioGato" src="audio/mixtu.mp3"></audio>
+<audio id="audioPato" src="audio/badu.mp3"></audio>
+<audio id="audioBurro" src="audio/juiji.mp3"></audio>
+
+
+<script>
+
+// PUNTAJE DEL USUARIO
+let puntaje = 0;
+
+// SISTEMA DE VIDAS
+let vidas = 3;
+
+function perderVida(){
+
+    vidas--;
+
+    document.getElementById("vidas").textContent =
+        "❤️".repeat(vidas) + "🖤".repeat(3 - vidas);
+
+    if(vidas <= 0){
+
+        alert("¡GAME OVER! Te quedaste sin vidas.");
+
+        window.location.href = "index.html";
+
+    }
+}
+
+// Respuestas seleccionadas
+let respuestaSeleccionada = {};
+let leccionesCompletadas = {};
+
+// Reproducir audios
+function reproducirGato(){
+    const audio = document.getElementById("audioGato");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+function reproducirPato(){
+    const audio = document.getElementById("audioPato");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+function reproducirBurro(){
+    const audio = document.getElementById("audioBurro");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+
+// Seleccionar respuesta
+function seleccionarRespuesta(elemento, correcta, animal){
+
+    const seccion = elemento.closest("section");
+    const numero = seccion.id.replace("leccion", "");
+
+    respuestaSeleccionada[numero] = {
+        correcta: correcta,
+        animal: animal
+    };
+
+    // Reproducir audio del animal
+    if(animal === "gato"){
+        reproducirGato();
+    } else if(animal === "pato"){
+        reproducirPato();
+    } else {
+        reproducirBurro();
+    }
+
+    // Mostrar selección
+    seccion.querySelectorAll(".card").forEach(card => {
+        card.style.border = "none";
+    });
+
+    elemento.style.border = "4px solid green";
+}
+
+
+// Comprobar respuesta
+function comprobar(actual, siguiente){
+
+    if(leccionesCompletadas[actual]){
+        alert("Esta lección ya fue contestada.");
+        return;
+    }
+
+    const respuesta = respuestaSeleccionada[actual];
+
+    if(!respuesta){
+        alert("Selecciona una respuesta primero.");
+        return;
+    }
+
+    if(respuesta.correcta){
+
+        puntaje += 5;
+
+        document.getElementById("puntaje").textContent = puntaje;
+
+        document.getElementById("mensaje" + actual).textContent =
+            "¡Correcto! Ganaste 5 puntos.";
+
+    } else {
+
+        perderVida();
+
+        document.getElementById("mensaje" + actual).textContent =
+            "Respuesta incorrecta. Perdiste una vida.";
+
+        if(vidas <= 0){
+            return;
+        }
+
+    }
+
+    leccionesCompletadas[actual] = true;
+
+    if(siguiente === 0){
+        mostrarFinal();
+    } else {
+        cambiarLeccion(actual, siguiente);
+    }
+}
+
+
+// Saltar pregunta sin puntos
+function saltar(actual, siguiente){
+
+    leccionesCompletadas[actual] = true;
+
+    if(siguiente === 0){
+        mostrarFinal();
+    } else {
+        cambiarLeccion(actual, siguiente);
+    }
+}
+
+
+// Cambiar entre lecciones
+function cambiarLeccion(actual, siguiente){
+
+    document.getElementById("leccion" + actual).style.display = "none";
+    document.getElementById("leccion" + siguiente).style.display = "block";
+
+}
+
+
+// Funciones originales de navegación
+function mostrarleccion1(){
+    document.getElementById("leccion5").style.display = "none";
+    document.getElementById("leccion1").style.display = "block";
+}
+
+function mostrarleccion2(){
+    cambiarLeccion(1,2);
+}
+
+function mostrarleccion3(){
+    cambiarLeccion(2,3);
+}
+
+function mostrarleccion4(){
+    cambiarLeccion(3,4);
+}
+
+function mostrarleccion5(){
+    cambiarLeccion(4,5);
+}
+
+
+// ACTUALIZAR PROGRESO EN LA BASE DE DATOS
+function mostrarFinal(){
+
+    fetch("actualizar_progreso.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            experienciaGanada: puntaje
+        })
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if(data.success){
+
+            alert(
+                "¡Felicidades!\n\n" +
+                "Ganaste " + puntaje + " puntos.\n" +
+                "Tu progreso ha sido actualizado."
+            );
+
+            window.location.href = "index.html";
+
+        } else {
+
+            alert("Error: " + data.mensaje);
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+        alert("Error de conexión con el servidor.");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendiendo...</title>
+<link rel="stylesheet" href="estilomaestra.css">
+
+
+</head>
+<body>
+
+
+<!-- LECCIÓN 1 -->
+<section id="leccion1" style="background-color:#502258;color:white;">
+
+
+<h3>Nueva palabra</h3>
+<h1>¿Cuál de estos es Rosa?</h1>
+
+
+<div class="container">
+    <!-- Correcta -->
+    <div class="card" onclick="reproducirAudio2()">
+        <img src="img/rosa1.png">
+        <h3>Roxa</h3>
+         
+    </div>
+    <div class="card" onclick="reproducirAudio1()">
+         <img src="img/naranja.png" alt="naranja">
+        <div class="contenido">
+            <h3>Naraxa</h3>
+        </div>
+       
+    </div>
+
+
+
+
+    <div class="card" onclick="reproducirAudio3()">
+        <img src="img/cafe.png">
+        <div class="contenido"></div>
+             <h3>Boxo</h3>
+         </div>
+    </div>
+
+
+<div class="botones">
+    <button class="comprobar" onclick="mostrarleccion2()">
+        COMPROBAR
+    </button>
+    <button class="saltar" onclick="mostrarleccion2()">
+         SALTAR
+    </button>
+</div>
+
+
+ 
+
+
+</section>
+
+
+<!-- LECCIÓN 2 -->
+
+
+<section id="leccion2" style="background-color:#e1a3ec;">
+
+
+<h3>Nueva palabra</h3>
+<h1>¿Cuál de estos es el Cafe?</h1>
+
+
+<div class="container">
+
+
+       
+        <div class="card" onclick="reproducirAudio1()">
+            <img src="img/naranja.png">
+            <h3>Naraxa</h3>
+        </div>
+
+
+        <div class="card" onclick="reproducirAudio3()">
+            <img src="img/cafe.png">
+            <h3>Boxo</h3>
+
+
+        </div>
+
+
+        <div class="card" onclick="reproducirAudio2()">
+            <img src="img/verde.png">
+            <h3>k'apaxi/</h3>
+        </div>
+
+
+</div>
+
+
+<div class="botones">
+        <button class="comprobar" onclick="mostrarleccion3()">
+        COMPROBAR
+        </button>
+
+
+        <button class="saltar" onclick="mostrarleccion3()">
+        SALTAR
+        </button>
+</div>
+
+
+<p id="resultado2" class="resultado"></p>
+
+
+</section>
+
+
+<!-- LECCIÓN 3 -->
+
+
+<section id="leccion3" style="background-color:#edbff5;">
+
+
+<h3>Nueva palabra</h3>
+<h1>¿Cuál de estos es un te?</h1>
+
+
+<div class="container">
+
+
+ 
+<div class="card" onclick="reproducirAudio1()">
+<img src="img/naranja.png">
+<h3>Naraxa</h3>
+
+
+</div>
+
+
+<div class="card" onclick="reproducirAudio3()">
+<img src="img/cafe.png">
+<h3>Boxo</h3>
+
+
+</div>
+
+
+<div class="card" onclick="reproducirAudio2()">
+<img src="img/te.png">
+<h3>uthe</h3>
+
+
+</div>
+
+
+</div>
+
+
+<div class="botones">
+<button class="comprobar" onclick="mostrarleccion4()">
+COMPROBAR
+</button>
+
+
+<button class="saltar">
+SALTAR
+</button>
+</div>
+
+
+<p id="resultado2" class="resultado"></p>
+
+
+</section>
+<audio id="audio1" src="audio/naranxa.ogg"></audio>
+<audio id="audio2" src="audio/Roxa.ogg"></audio>
+<audio id="audio3" src="audio/boxo.ogg"></audio>
+
+
+<script>
+function reproducirAudio1(){
+    const audio = document.getElementById("audio1");
+    audio.currentTime = 0;
+    audio.play();
+}
+function reproducirAudio2(){
+    const audio = document.getElementById("audio2");
+    audio.currentTime = 0;
+    audio.play();
+}
+function reproducirAudio3(){
+    const audio = document.getElementById("audio3");
+    audio.currentTime = 0;
+    audio.play();
+}
+function mostrarleccion2(){
+    document.getElementById("leccion1").style.display = "none";
+    document.getElementById("leccion2").style.display = "block";
+
+
+}
+function mostrarleccion3(){
+    document.getElementById("leccion2").style.display = "none";
+    document.getElementById("leccion3").style.display = "block";
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>

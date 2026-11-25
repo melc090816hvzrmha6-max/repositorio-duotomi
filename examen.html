@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Practico</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: rgb(102, 170, 179);
+        }
+
+        h2 {
+            color: purple;
+        }
+
+        img {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>christian jhovanyh merlin limon</h2>
+    <h3>Mi examen de JavaScript</h3>
+
+    <h2>Cambiar los colores</h2>
+
+    <img id="myImagen" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQQNxqwYDSr3hxq0AeexPfB0jX54KDj6GTuAEB5I6SAQ&s=10" alt="Imagen rosa">
+
+    <br><br>
+
+    <button onclick="cambiarRosa()">
+        Color Roxa
+    </button>
+
+    <button onclick="cambiarNaranja()">
+        Color Naranxa
+    </button>
+
+    <script>
+
+        function cambiarRosa() {
+            document.getElementById("myImagen").src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQQNxqwYDSr3hxq0AeexPfB0jX54KDj6GTuAEB5I6SAQ&s=10";
+        }
+
+        function cambiarNaranja() {
+            document.getElementById("myImagen").src ="https://img.magnific.com/fotos-premium/gradiente-facil-naranja-abstracto-diseno-fondo-creativo_851755-219116.jpg?semt=ais_hybrid&w=740&q=80";
+        }
+
+    </script>
+
+</body>
+</html>

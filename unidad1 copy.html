@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendiendo...</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+<!-- LECCIÓN 1 -->
+<section id="leccion1" style="background-color:#502258;color:white;">
+
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es Rosa?</h1>
+
+    <div class="container">
+
+        <!-- Correcta -->
+        <div class="card" onclick="reproducirAudio2()">
+            <img src="img/rosa.avif">
+            <h3>Roxa</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio1()">
+            <img src="img/naranja.jpg" alt="naranja">
+            <div class="contenido">
+                <h3>Naraxa</h3>
+            </div>
+        </div>
+
+        <div class="card" onclick="reproducirAudio3()">
+            <img src="img/cafe.jpg">
+            <div class="contenido"></div>
+            <h3>Boxo</h3>
+        </div>
+
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="mostrarleccion2()">
+            COMPROBAR
+        </button>
+
+        <button class="saltar" onclick="mostrarleccion2()">
+            SALTAR
+        </button>
+    </div>
+
+</section>
+
+
+<!-- LECCIÓN 2 -->
+<section id="leccion2" style="background-color:#e1a3ec;">
+
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es el Cafe?</h1>
+
+    <div class="container">
+
+        <div class="card" onclick="reproducirAudio1()">
+            <img src="img/naranja.jpg">
+            <h3>Naraxa</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio3()">
+            <img src="img/cafecolor.jpg">
+            <h3>Boxo</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio2()">
+            <img src="img/verde.webp">
+            <h3>k'apaxi/</h3>
+        </div>
+
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="mostrarleccion3()">
+            COMPROBAR
+        </button>
+
+        <button class="saltar" onclick="mostrarleccion3()">
+            SALTAR
+        </button>
+    </div>
+
+    <p id="resultado2" class="resultado"></p>
+
+</section>
+
+
+<!-- LECCIÓN 3 -->
+<section id="leccion3" style="background-color:#edbff5;">
+
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál de estos es un te?</h1>
+
+    <div class="container">
+
+        <div class="card" onclick="reproducirAudio1()">
+            <img src="img/naranjafruta.png">
+            <h3>Naraxa</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio3()">
+            <img src="img/cafe.jpg">
+            <h3>Boxo</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio2()">
+            <img src="img/te.jpg">
+            <h3>uthe</h3>
+        </div>
+
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="mostrarleccion4()">
+            COMPROBAR
+        </button>
+
+        <button class="saltar" onclick="mostrarleccion4()">
+            SALTAR
+        </button>
+    </div>
+
+    <p id="resultado3" class="resultado"></p>
+
+</section>
+
+
+<!-- LECCIÓN 4: EJERCICIO 4 -->
+<section id="leccion4" style="background-color:#c7e9f7;">
+
+    <h3>Nueva palabra</h3>
+    <h1>Escribe en español Boxo</h1>
+
+    <div class="container">
+
+        <div class="card" onclick="reproducirAudio3()">
+            <img src="img/cafe.png" alt="Café">
+            <h3>Boxo</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio1()">
+            <img src="img/naranja.png" alt="Naranja">
+            <h3>Naraxa</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio2()">
+            <img src="img/rosa1.png" alt="Rosa">
+            <h3>Roxa</h3>
+        </div>
+
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="mostrarleccion5()">
+            COMPROBAR
+        </button>
+
+        <button class="saltar" onclick="mostrarleccion5()">
+            SALTAR
+        </button>
+    </div>
+
+</section>
+
+
+<!-- LECCIÓN 5: EJERCICIO 5 -->
+<section id="leccion5" style="background-color:#d5f3d1;">
+
+    <h3>Nueva palabra</h3>
+    <h1>¿Cuál es rosa en otomí?</h1>
+
+    <div class="container">
+
+        <div class="card" onclick="reproducirAudio1()">
+            <img src="img/naranja.png" alt="Naranja">
+            <h3>Naraxa</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio3()">
+            <img src="img/cafe.png" alt="Café">
+            <h3>Boxo</h3>
+        </div>
+
+        <div class="card" onclick="reproducirAudio2()">
+            <img src="img/rosa1.png" alt="Rosa">
+            <h3>Roxa</h3>
+        </div>
+
+    </div>
+
+    <div class="botones">
+        <button class="comprobar" onclick="mostrarFinalizacion()">
+            COMPROBAR
+        </button>
+
+        <button class="saltar" onclick="mostrarFinalizacion()">
+            SALTAR
+        </button>
+    </div>
+
+</section>
+
+
+<!-- FINALIZACIÓN DE LA UNIDAD -->
+<section id="finalizacion"
+         style="background-color:#502258;color:white;text-align:center;">
+
+    <h1>¡Felicidades!</h1>
+    <h2>Has terminado la unidad 1</h2>
+
+    <p>Has completado las cinco lecciones.</p>
+
+    <div class="botones">
+        <button class="comprobar" onclick="reiniciarUnidad()">
+            VOLVER A EMPEZAR
+        </button>
+    </div>
+
+</section>
+
+
+<!-- AUDIOS ORIGINALES -->
+<audio id="audio1" src="audio/naranxa.ogg"></audio>
+<audio id="audio2" src="audio/Roxa.ogg"></audio>
+<audio id="audio3" src="audio/boxo.ogg"></audio>
+
+
+<script>
+
+// REPRODUCIR AUDIO 1
+function reproducirAudio1() {
+    const audio = document.getElementById("audio1");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+// REPRODUCIR AUDIO 2
+function reproducirAudio2() {
+    const audio = document.getElementById("audio2");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+// REPRODUCIR AUDIO 3
+function reproducirAudio3() {
+    const audio = document.getElementById("audio3");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+
+// MOSTRAR LECCIÓN 2
+function mostrarleccion2() {
+    document.getElementById("leccion1").style.display = "none";
+    document.getElementById("leccion2").style.display = "block";
+}
+
+// MOSTRAR LECCIÓN 3
+function mostrarleccion3() {
+    document.getElementById("leccion2").style.display = "none";
+    document.getElementById("leccion3").style.display = "block";
+}
+
+// MOSTRAR LECCIÓN 4
+function mostrarleccion4() {
+    document.getElementById("leccion3").style.display = "none";
+    document.getElementById("leccion4").style.display = "block";
+}
+
+// MOSTRAR LECCIÓN 5
+function mostrarleccion5() {
+    document.getElementById("leccion4").style.display = "none";
+    document.getElementById("leccion5").style.display = "block";
+}
+
+// MOSTRAR FINALIZACIÓN
+function mostrarFinalizacion() {
+    document.getElementById("leccion5").style.display = "none";
+    document.getElementById("finalizacion").style.display = "block";
+}
+
+// REINICIAR UNIDAD
+function reiniciarUnidad() {
+    document.getElementById("finalizacion").style.display = "none";
+    document.getElementById("leccion1").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

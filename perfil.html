@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background: #f4f7fb;
+            color: #263445;
+            font-family: Arial, sans-serif;
+        }
+
+        .top-bar {
+            width: min(100%, 720px);
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            color: #263445;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        .boton-inicio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #0876bd;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .boton-inicio:hover {
+            background: #065d96;
+        }
+
+        .boton-inicio:active {
+            transform: scale(0.98);
+        }
+
+        .boton-inicio:focus-visible {
+            outline: 3px solid #263445;
+            outline-offset: 3px;
+        }
+
+        .boton-editar {
+            padding: 10px 16px;
+            border: 1px solid #d0dae5;
+            border-radius: 10px;
+            background: #fff;
+            color: #263445;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .boton-editar:hover {
+            background: #eef3f8;
+        }
+
+        #contenedor {
+            width: min(100%, 720px);
+            margin: 0 auto;
+        }
+
+        .perfil-card {
+            padding: 28px;
+            background: #fff;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(38, 52, 69, 0.08);
+        }
+
+        /* Avatar y botón de cambiar foto */
+        .foto-perfil-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .foto-perfil {
+            width: 112px;
+            height: 112px;
+            border: 4px solid #e6f4ff;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #f0f6fc;
+        }
+
+        .btn-cambiar-avatar {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            background: #0876bd;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: background 0.2s;
+        }
+
+        .btn-cambiar-avatar:hover {
+            background: #065d96;
+        }
+
+        .badge-nivel {
+            margin-top: 8px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #f0eaff;
+            color: #7041bd;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .perfil-card h2 {
+            margin: 0 0 6px;
+            color: #263445;
+            text-align: center;
+        }
+
+        .bio-usuario {
+            margin: 0 0 20px;
+            text-align: center;
+            color: #6c7c90;
+            font-size: 14px;
+        }
+
+        .datos-perfil {
+            background: #f8fafd;
+            padding: 14px 18px;
+            border-radius: 12px;
+            color: #526174;
+            font-size: 14px;
+        }
+
+        .datos-perfil p,
+        .detalles-progreso p {
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .titulo-progreso {
+            margin: 28px 0 14px;
+            color: #263445;
+            font-size: 18px;
+        }
+
+        /* Barra de progreso general de la app */
+        .barra-contenedor {
+            margin-bottom: 18px;
+        }
+
+        .barra-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #526174;
+            margin-bottom: 6px;
+        }
+
+        .barra-fondo {
+            width: 100%;
+            height: 10px;
+            background: #e5eaf0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .barra-relleno {
+            height: 100%;
+            background: linear-gradient(90deg, #0876bd, #36a2eb);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .estadistica {
+            display: flex;
+            min-height: 120px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 16px 10px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .estadistica--porcentaje {
+            background: #e6f4ff;
+            color: #0876bd;
+        }
+
+        .estadistica--experiencia {
+            background: #f0eaff;
+            color: #7041bd;
+        }
+
+        .estadistica--racha {
+            background: #fff0df;
+            color: #c76a12;
+        }
+
+        .estadistica-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .estadistica-valor {
+            font-size: 30px;
+            line-height: 1.1;
+        }
+
+        .estadistica-detalle {
+            font-size: 13px;
+        }
+
+        /* Sección de logros tipo app */
+        .logros-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .logro-item {
+            padding: 12px 8px;
+            border: 1px solid #e5eaf0;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            background: #fafcff;
+        }
+
+        .logro-item.bloqueado {
+            opacity: 0.45;
+            filter: grayscale(1);
+        }
+
+        .logro-icono {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .detalles-progreso {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #e5eaf0;
+            color: #526174;
+            font-size: 14px;
+        }
+
+        /* Formulario de edición */
+        .form-edicion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f8fafd;
+            border-radius: 12px;
+            border: 1px solid #dce4ee;
+        }
+
+        .form-edicion label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #263445;
+        }
+
+        .form-edicion input {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-botones {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 4px;
+        }
+
+        .btn-guardar {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #0876bd;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-cancelar {
+            padding: 9px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            color: #526174;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width: 520px) {
+            .perfil-card {
+                padding: 20px 16px;
+            }
+
+            .estadisticas, .logros-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .estadistica {
+                min-height: 96px;
+            }
+
+            .datos-perfil p, .detalles-progreso p {
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <a class="boton-inicio" href="index.html">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 3 2.5 11h2.7v9h5.1v-5.8h3.4V20h5.1v-9h2.7L12 3z"/>
+        </svg>
+        <span>Volver al inicio</span>
+    </a>
+
+    <button class="boton-editar" id="btnToggleEditar" type="button">✏️ Editar perfil</button>
+</div>
+
+<h1>Mi Perfil</h1>
+
+<div id="contenedor"></div>
+
+<script>
+    // Datos iniciales de ejemplo (se guardan en localStorage si el usuario los edita)
+    const datosPorDefecto = {
+        nombre: "cristian jhovany ",
+        usuario: "@cristian",
+        bio: "Aprendiendo desarrollo web y completando retos diarios.",
+        correo: "cristianjhovany@ejemplo.com",
+        plan: "Cuenta Estándar",
+        miembroDesde: "12 Oct 2026",
+        seedAvatar: "Jhovany",
+        progreso: {
+            porcentaje: 1,
+            leccionesCompletadas: 18,
+            leccionesTotales: 25,
+            experiencia: 300,
+            xpSiguienteNivel: 2000,
+            nivel: 5,
+            rachaDias: 9,
+            moduloActual: "JavaScript Interactivo",
+            ultimaConexion: "Hoy, 12:30 PM"
+        },
+        logros: [
+            { icono: "🔥", titulo: "Racha de 7 días", desbloqueado: true },
+            { icono: "⚡", titulo: "1,000 XP ganados", desbloqueado: true },
+            { icono: "🏆", titulo: "Curso completado", desbloqueado: false }
+        ]
+    };
+
+    let perfil = JSON.parse(localStorage.getItem("img/")) || datosPorDefecto;
+    let modoEdicion = false;
+
+    const contenedor = document.getElementById("contenedor");
+    const btnToggleEditar = document.getElementById("btnToggleEditar");
+
+    function guardarPerfil() {
+        localStorage.setItem("perfilApp", JSON.stringify(perfil));
+    }
+
+    function cambiarAvatar() {
+        const semillas = ["Sofia", "Alex", "Leo", "Maya", "Carlos", "Luna", "Max", "Valeria"];
+        const actualIndex = semillas.indexOf(perfil.seedAvatar);
+        perfil.seedAvatar = semillas[(actualIndex + 1) % semillas.length];
+        guardarPerfil();
+        renderizarPerfil();
+    }
+
+    function renderizarPerfil() {
+        const avatarUrl = `https://i.pinimg.com/736x/ed/f1/bc/edf1bcedd328aa2b4518cc6a9fb207bf.jpg`;
+
+        contenedor.innerHTML = `
+            <article class="perfil-card">
+                <div class="foto-perfil-container">
+                    <div class="avatar-wrapper">
+                        <img class="foto-perfil" src="${avatarUrl}" alt="Foto de ${perfil.nombre}">
+                        <button class="btn-cambiar-avatar" type="button" title="Cambiar avatar" onclick="cambiarAvatar()">🔄</button>
+                    </div>
+                    <span class="badge-nivel">NIVEL ${perfil.progreso.nivel}</span>
+                </div>
+
+                ${modoEdicion ? `
+                    <form class="form-edicion" id="formPerfil">
+                        <label>Nombre completo</label>
+                        <input type="text" id="inputNombre" value="${perfil.nombre}" required>
+
+                        <label>Biografía corta</label>
+                        <input type="text" id="inputBio" value="${perfil.bio}" maxlength="90">
+
+                        <label>Correo electrónico</label>
+                        <input type="email" id="inputCorreo" value="${perfil.correo}" required>
+
+                        <div class="form-botones">
+                            <button type="button" class="btn-cancelar" id="btnCancelar">Cancelar</button>
+                            <button type="submit" class="btn-guardar">Guardar cambios</button>
+                        </div>
+                    </form>
+                ` : `
+                    <h2>${perfil.nombre}</h2>
+                    <p class="bio-usuario">${perfil.bio}</p>
+
+                    <div class="datos-perfil">
+                        <p><strong>Usuario:</strong> <span>${perfil.usuario}</span></p>
+                        <p><strong>Correo:</strong> <span>${perfil.correo}</span></p>
+                        <p><strong>Miembro desde:</strong> <span>${perfil.miembroDesde}</span></p>
+                    </div>
+                `}
+
+                <h3 class="titulo-progreso">Progreso en la aplicación</h3>
+
+                <div class="barra-contenedor">
+                    <div class="barra-info">
+                        <span>Avance general del curso</span>
+                        <span>${perfil.progreso.porcentaje}%</span>
+                    </div>
+                    <div class="barra-fondo">
+                        <div class="barra-relleno" style="width: ${perfil.progreso.porcentaje}%"></div>
+                    </div>
+                </div>
+
+                <div class="estadisticas">
+                    <div class="estadistica estadistica--porcentaje">
+                        <span class="estadistica-label">Lecciones</span>
+                        <strong class="estadistica-valor">${perfil.progreso.leccionesCompletadas}/${perfil.progreso.leccionesTotales}</strong>
+                        <span class="estadistica-detalle">${perfil.progreso.porcentaje}% completado</span>
+                    </div>
+
+                    <div class="estadistica estadistica--experiencia">
+                        <span class="estadistica-label">Experiencia</span>
+                        <strong class="estadistica-valor">${perfil.progreso.experiencia}</strong>
+                        <span class="estadistica-detalle">Meta: ${perfil.progreso.xpSiguienteNivel} XP</span>
+                    </div>
+
+                    <div class="estadistica estadistica--racha">
+                        <span class="estadistica-label">Racha activa</span>
+                        <strong class="estadistica-valor">${perfil.progreso.rachaDias} días</strong>
+                        <span class="estadistica-detalle">¡En racha!</span>
+                    </div>
+                </div>
+
+                <h3 class="titulo-progreso">Logros recientes</h3>
+                <div class="logros-grid">
+                    ${perfil.logros.map(logro => `
+                        <div class="logro-item ${logro.desbloqueado ? '' : 'bloqueado'}">
+                            <span class="logro-icono">${logro.icono}</span>
+                            <strong>${logro.titulo}</strong>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="detalles-progreso">
+                    <p><strong>Módulo actual:</strong> <span>${perfil.progreso.moduloActual}</span></p>
+                    <p><strong>Última actividad:</strong> <span>${perfil.progreso.ultimaConexion}</span></p>
+                </div>
+            </article>
+        `;
+
+        if (modoEdicion) {
+            document.getElementById("btnCancelar").addEventListener("click", () => {
+                modoEdicion = false;
+                btnToggleEditar.textContent = "✏️ Editar perfil";
+                renderizarPerfil();
+            });
+
+            document.getElementById("formPerfil").addEventListener("submit", (e) => {
+                e.preventDefault();
+                perfil.nombre = document.getElementById("inputNombre").value.trim();
+                perfil.bio = document.getElementById("inputBio").value.trim();
+                perfil.correo = document.getElementById("inputCorreo").value.trim();
+                guardarPerfil();
+                modoEdicion = false;
+                btnToggleEditar.textContent = "✏️ Editar perfil";
+                renderizarPerfil();
+            });
+        }
+    }
+
+    btnToggleEditar.addEventListener("click", () => {
+        modoEdicion = !modoEdicion;
+        btnToggleEditar.textContent = modoEdicion ? "Cerrar edición" : "✏️ Editar perfil";
+        renderizarPerfil();
+    });
+
+    renderizarPerfil();
+</script>
+
+</body>
+</html>
